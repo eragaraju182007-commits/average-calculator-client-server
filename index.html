@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Average Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .result {
+            color: green;
+            font-size: 22px;
+            margin: 25px 0;
+            padding: 15px;
+        }
+
+        .previous-btn {
+            display: block;
+            margin: 20px auto 0;
+        }
+
+        #recordsSection {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Average of Three Numbers</h2>
+
+    <form method="POST">
+
+        <input type="number" step="any"
+        name="num1" placeholder="Enter first number" required>
+
+        <input type="number" step="any"
+        name="num2" placeholder="Enter second number" required>
+
+        <input type="number" step="any"
+        name="num3" placeholder="Enter third number" required>
+
+        <button type="submit">Calculate Average</button>
+
+        <button type="reset">Clear</button>
+
+    </form>
+
+    <!-- Current Calculation Output -->
+    {% if result is not none %}
+        <div class="result">
+            <h3>Calculated Average</h3>
+            Average = {{ result }}
+        </div>
+    {% endif %}
+
+    <!-- Previous Records Button -->
+    <button type="button" class="previous-btn"
+    onclick="toggleRecords()">
+        Previous Records
+    </button>
+
+    <!-- Previous Records Section -->
+    <div id="recordsSection" style="display: none;">
+
+        <h3>Previous Records</h3>
+
+        {% for row in records %}
+            <p>
+                {{ row[1] }} + {{ row[2] }} + {{ row[3] }}
+                = {{ row[4] }}
+            </p>
+        {% else %}
+            <p>No previous records available.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+function toggleRecords() {
+    let section = document.getElementById("recordsSection");
+
+    if (section.style.display === "none") {
+        section.style.display = "block";
+    } else {
+        section.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
