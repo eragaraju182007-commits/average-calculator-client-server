@@ -10,11 +10,18 @@ def home():
 
     result = None
 
+    import os
+
     db = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Deepika@1318",
-        database="calculator_db"
+        host=os.environ.get("TIDB_HOST"),
+        port=4000,
+        user=os.environ.get("TIDB_USER"),
+        password=os.environ.get("TIDB_PASSWORD"),
+        database="calculator_db",
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
+        ssl_ca="isrgrootx1.pem",
+        use_pure=True
     )
 
     cursor = db.cursor()
